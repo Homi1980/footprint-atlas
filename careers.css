@@ -1,0 +1,5 @@
+.careerbar{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;padding:9px 18px;background:#f3f6f1;border-top:1px solid #dfe5df;font-size:12px;color:#40584f}
+.careerbar label{display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:650}
+.careerbar input{accent-color:#245749;width:15px;height:15px;margin:0}
+.careerbar span{font-size:11px}
+@media(max-width:760px){#company{grid-template-columns:repeat(3,minmax(0,1fr))}}

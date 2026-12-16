@@ -1,0 +1,24 @@
+let returnYear=2025;
+function capitalView(){return document.getElementById("report-"+view+"-"+active+"-"+(view==="returns"?returnYear:0)).innerHTML}
+const returnView=capitalView;
+function summaryView(){
+ const reasons=[
+ ['Demand geography','A concentrated market can support fewer plants','Nestlé makes products in 75 countries. General Mills operates 27 of its 41 plants in the US, and Hershey locates about 74% of its capacity there. When demand is concentrated, companies can serve more customers from a smaller set of production hubs.',['ns1','gm0','hs0']],
+ ['Product and transport costs','Some products travel farther than others','Danone makes yogurt in Fort Worth, while its Haps plant exports infant formula to China. Chilled products favour shorter delivery routes. Specialist lines can serve distant markets when products travel well: Mondelēz exports chocolate from Lörrach to more than 50 countries.',['jobWorth','jobHaps','md1']],
+ ['Plant scale and flexibility','One factory can serve several businesses','Many of P&G’s 96 plants make products for multiple businesses. Unilever’s Pondicherry site tripled the number of product variants it could make without adding space. More brands or variants do not always require more buildings.',['pg0','ul1']],
+ ['Production partners','Owned sites tell only part of the story','PepsiCo counts 285 company-owned sites. Independent bottlers expand its reach beyond that network. General Mills sought co-packers for pet treats while increasing dry-food output internally. Partner use can vary even within one business.',['pep0','pep1','pep4','gm2']],
+ ['Acquisitions and reporting scope','A change in ownership can change the count','Mars reported 80 Snacking facilities at the Kellanova acquisition, excluding Petcare and Food. Unilever’s figure excludes Ice Cream after its separation. Hershey bought two plants from a SkinnyPop co-manufacturer. Ownership can change even when no new factory opens.',['mars0','ul0','hco0','hco1']]
+ ];
+ const scope={ns:'Group factories',pep:'Company-owned',ul:'Continuing businesses',dn:'Group production sites',md:'Principal facilities',pg:'Owned and operated',mars:'Snacking only',gm:'Operated facilities',hs:'Active owned or leased'};
+ const plot=rank.map(k=>{const f=firms[k];return '<div class="fpRow"><button data-go="'+k+'" aria-label="Explore '+esc(f.short)+' regional footprint"><span>'+esc(f.short)+'<small>'+scope[k]+'</small></span><span class="rail"><i style="width:'+100*f.n/335+'%"></i></span><b>'+esc(f.value)+'</b></button>'+noteButton(f.source,'Source')+'</div>'}).join('');
+ return '<section class="panel sumhero footprintLead"><div>'+headerlabel('EXECUTIVE SUMMARY · FY 2025–26')+'<h2>Why does Nestlé have 335 factories and Hershey 23?</h2><p>Nestlé spreads production across the Americas, Europe, Asia, Oceania and Africa. Hershey concentrates most of its capacity in the US. Start with where demand sits and how far the product can travel, then ask how much each plant can make and who owns it. '+noteGroup(['ns0','hsq0','hs0'])+'</p></div><div class="leadNote"><b>Fewer factories do not prove more outsourcing.</b><p>A large plant serving several markets can replace the need for several local ones.</p><button class="sitebtn" data-view="drivers">Compare make or buy →</button></div></section>'+
+ '<div class="fpGrid"><section class="panel fpPanel">'+headerlabel('REPORTED FOOTPRINT')+'<h2>Production sites by company</h2><p class="small">Select a company for regional counts or tap Source for the evidence.</p>'+plot+'<p class="small">Unilever reports a lower bound. Mars covers Snacking only. Counts exclude separately identified partner sites and do not measure output.</p><button class="sitebtn" data-view="compare">Compare counting rules →</button></section>'+
+ '<section class="panel fpPanel">'+headerlabel('FIVE FACTORS')+'<h2>What shapes a factory network?</h2>'+reasons.map(([tag,title,body,ids],i)=>'<article class="fpReason"><div class="kicker">0'+(i+1)+' / '+tag.toUpperCase()+'</div><h3>'+title+'</h3><p>'+body+' '+noteGroup(ids)+'</p></article>').join('')+'</section></div>'+
+ '<div class="callout"><strong>How to compare efficiency:</strong> Match product categories and regions first, then compare output per line, utilisation, delivery costs and partner volumes where available. <button class="sitebtn" data-view="returns">Return on fixed assets</button> measures group performance, not the productivity of individual factories.</div>'
+}
+document.addEventListener('click',event=>{
+ const btn=event.target.closest('button');if(!btn)return;
+ if(btn.dataset.year){returnYear=Number(btn.dataset.year);draw()}
+ if(btn.dataset.view==='returns'&&btn.closest('#view'))returnYear=2025;
+ if(btn.dataset.view&&btn.closest('#view'))requestAnimationFrame(()=>document.querySelector('.selector').scrollIntoView({block:'start'}));
+});

@@ -1,0 +1,28 @@
+.regions,.capchart,.capnote,.money{font-variant-numeric:tabular-nums}
+.regions{display:flex;flex-direction:column}
+.regionbody,.capnote,.capchart{padding:22px 25px}
+.regionbody{flex:1;display:flex;flex-direction:column;justify-content:center;gap:21px}
+.regtop,.regfoot,.regrow,.headline{display:flex;align-items:center;gap:12px}
+.regtop{justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.regtop strong,.headline strong{font-size:32px;letter-spacing:-1px;color:var(--ink);vertical-align:middle;margin-right:6px}
+.regrow{display:grid;grid-template-columns:minmax(135px,33%) 1fr 38px 54px;font-size:14px;font-weight:550}
+.regrow b,.regrow span:last-child{text-align:right}
+.regrow span:last-child,.regnote,.regfoot,.capnote p,.headline,.columns span{font-size:13px;color:var(--muted)}
+.rail{background:#e8eee5;height:16px;border-radius:3px}
+.rail i,.columns i{display:block;background:#427966;border-radius:3px;height:100%}
+.regrow:nth-child(2) .rail i,.columns>div:last-child i{background:#194d3e}
+.regnote{margin:5px 0 0;line-height:1.65}
+.regfoot{border-top:1px solid var(--border);padding:14px 24px;background:#f0f4eb;font-size:12px}
+.capitalgrid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
+.capchart,.capnote{min-width:0}
+.headline{margin:9px 0 12px;flex-wrap:wrap;gap:6px}
+.headline span{margin-left:auto;color:var(--green);font-weight:600}
+.columns{display:flex;gap:8px;align-items:flex-end;height:200px;margin:8px 0 14px}
+.columns>div{flex:1;text-align:center;font-size:13px}
+.columns i{width:65%;margin:7px auto;border-radius:4px 4px 0 0;background:#85ab92}
+.money{white-space:nowrap;min-width:830px}
+.money td:not(:first-child),.money th:not(:first-child){text-align:right}
+.money td,.money th{padding:13px 15px}
+@media(max-width:1030px){.edition{display:none}.topinner{gap:22px}nav{gap:16px}}
+@media(max-width:790px){.capitalgrid{grid-template-columns:1fr}.topinner{flex-wrap:wrap;gap:0;height:auto;padding-top:12px}.topinner nav{width:100%;justify-content:space-between;gap:4px}.topinner nav button{font-size:12px;min-height:42px}.regionbody,.capchart,.capnote{padding:16px}.regrow{grid-template-columns:minmax(105px,38%) 1fr 28px 39px;font-size:12px;gap:6px}.regfoot{padding:12px 16px}.regions .panelhead,.grid .panelhead{flex-wrap:wrap;gap:12px}.columns>div,.columns span{font-size:11px}.columns{gap:3px}.regtop strong,.headline strong{font-size:26px}}
+@media(max-width:405px){.topinner nav button{font-size:10.5px}.regrow{grid-template-columns:35% 1fr 26px 48px}}
